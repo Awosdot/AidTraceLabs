@@ -18,10 +18,14 @@ export const REQUIRED_MIGRATIONS: readonly string[] = [
   '006_schema_migration_checksums',
   '007_verification_network_reference',
   '008_organization_memberships',
+  '012_record_organization_id',
   '018_disbursement_batches',
+  '026_verification_reports',
   '027_disputes',
   '028_payment_imports',
   '029_auditor_assignments',
+  '030_programme_commitments',
+  '031_verification_report_safeguards',
 ];
 
 export class MissingMigrationsError extends Error {
