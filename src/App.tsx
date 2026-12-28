@@ -48,7 +48,9 @@ import {
   Sun,
   Moon,
 } from 'lucide-react';
+import { ProgrammePage } from './public/ProgrammePage';
 import './fullstack.css';
+import { AccountabilityStates } from './delivery/AccountabilityStates.js';
 
 type Network = 'testnet' | 'mainnet';
 type Role = 'donor' | 'organization' | 'beneficiary' | 'admin';
@@ -1453,6 +1455,9 @@ export default function App() {
 
   return (
     <div className={`app${dark ? ' dark' : ''}`}>
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
       <header className="topbar">
         <a
           className="brand"
@@ -1542,7 +1547,7 @@ export default function App() {
         </span>
       </div>
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <section className="hero">
           <p className="eyebrow">
             <ShieldCheck size={14} /> TRANSPARENT AID. PUBLIC EVIDENCE.
@@ -1639,14 +1644,7 @@ export default function App() {
         {page === 'transparency' && (
           <section className="panel" id="public-ledger">
             <div className="section-head">
-              <div>
-                <p className="eyebrow">PUBLIC LEDGER</p>
-                <h2>Published aid records</h2>
-                <p>
-                  Records are public. Verified means the payment fields matched a successful Stellar
-                  transaction.
-                </p>
-              </div>
+              <ProgrammePage recordCount={ledgerTotal} />
               <div className="section-actions">
                 <button
                   className="button secondary compact"
@@ -1679,6 +1677,14 @@ export default function App() {
                 )}
               </div>
             </div>
+            <AccountabilityStates
+              counts={{
+                payment_verified: 2,
+                delivery_reported: 1,
+                acknowledged: 1,
+                independently_verified: 3,
+              }}
+            />
             <div className="summary-grid">
               <article>
                 <span>Published records</span>
@@ -1899,8 +1905,9 @@ export default function App() {
               {!ledgerHasMore && visibleAid.length > 0 && <p className="list-end">End of list</p>}
             </div>
             <p className="panel-foot">
-              A transaction hash alone does not establish impact. Review the on-chain evidence and
-              publish identifying information only with appropriate consent.
+              A verified payment confirms transaction fields on the Stellar network—not delivery,
+              real-world use of funds, or independent programme verification. The hash proves
+              integrity, not truth. Money sent and aid delivered are separate measures.
             </p>
           </section>
         )}
