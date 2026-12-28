@@ -20,6 +20,8 @@ export const REQUIRED_MIGRATIONS: readonly string[] = [
   '008_organization_memberships',
   '018_disbursement_batches',
   '027_disputes',
+  '028_payment_imports',
+  '029_auditor_assignments',
 ];
 
 export class MissingMigrationsError extends Error {
